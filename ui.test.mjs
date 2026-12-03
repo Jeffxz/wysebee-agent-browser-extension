@@ -95,7 +95,7 @@ test("fill() never draws a null as text", () => {
 });
 
 test("the pages draw only through fill() and el(), never replaceChildren", () => {
-  for (const file of ["ui/panel.js", "ui/approval.js"]) {
+  for (const file of ["ui/panel.js", "ui/approval.js", "ui/welcome.js"]) {
     const source = fs.readFileSync(new URL(`./${file}`, import.meta.url), "utf8");
     assert.ok(!/\.replaceChildren\(/.test(source), `${file} calls replaceChildren`);
   }
@@ -335,4 +335,102 @@ test("the approval window shows what waits, redraws only on a change, and answer
   state = { language: "fr", approvals: [] };
   await tick();
   assert.equal(page.approvals.allText, fr.approval.nothingWaiting);
+});
+
+test("the welcome page says what Wysebee is for, how to pair, where the docs are, and links to the cloud", async () => {
+  const page = { welcome: new FakeElement("main") };
+  document.getElementById = (id) => page[id];
+  const listeners = {};
+  document.addEventListener = (type, fn) => {
+    listeners[type] = fn;
+  };
+  let state = null;
+  worker = async (message) => (message.type === "get_state" ? state : { ok: true });
+  let opened = [];
+  let openPanel = async (options) => {
+    opened.push(options);
+  };
+  chrome.tabs = { getCurrent: async () => ({ id: 7, windowId: 3 }) };
+  chrome.sidePanel = { open: (options) => openPanel(options) };
+  const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+  const { DOCS, FEATURES, STEPS, render } = await import("./ui/welcome.js");
+  const { SERVER } = await import("./server.js");
+  await settle();
+
+  /** Every element below `node` (itself included) that matches `pick`. */
+  const find = (node, pick, out = []) => {
+    if (node instanceof FakeElement) {
+      if (pick(node)) out.push(node);
+      for (const kid of node.kids) find(kid, pick, out);
+    }
+    return out;
+  };
+  const links = () => find(page.welcome, (n) => n.tag === "a");
+
+  // The worker is not answering: the build's server, in the language already loaded (French, as the tests above left it).
+  assert.equal(document.title, fr.welcome.pageTitle);
+  let text = page.welcome.allText;
+  assert.ok(!text.includes("welcome."), "no message is shown as its key");
+  assert.ok(text.includes(fr.welcome.title) && text.includes(fr.welcome.lead));
+  for (const key of FEATURES) assert.ok(text.includes(fr.welcome.features[key].title), key);
+  for (const key of STEPS) assert.ok(text.includes(fr.welcome.steps[key].title), key);
+  for (const { key } of DOCS) assert.ok(text.includes(fr.welcome.docs[key].title), key);
+  assert.ok(!text.includes(fr.welcome.paired.split("{{")[0]));
+  const cloud = links().filter((a) => a.attrs.href === SERVER);
+  assert.equal(cloud.length, 2, "the button at the top, and the sign-in step");
+  assert.ok(cloud.every((a) => a.allText === fr.welcome.cta && a.attrs.target === "_blank" && a.attrs.rel === "noopener"));
+  assert.deepEqual(
+    links().filter((a) => a.attrs.href !== SERVER).map((a) => a.attrs.href),
+    DOCS.map((d) => d.url),
+  );
+  for (const { url } of DOCS) assert.match(url, /^https:\/\/www\.wysebee\.com\//);
+
+  // A self-hosted server, in French, paired: the cloud buttons go to that server.
+  state = { language: "fr", theme: "dark", server: "https://wysebee.example.com", link: { phase: "paired", agent: { name: "research", label: "Research" } } };
+  await render();
+  assert.equal(document.documentElement.dataset.theme, "dark");
+  assert.equal(document.title, fr.welcome.pageTitle);
+  text = page.welcome.allText;
+  assert.ok(text.includes(fr.welcome.paired.replace("{{label}}", "Research")));
+  assert.ok(text.includes(fr.welcome.ctaHint.replace("{{server}}", "https://wysebee.example.com")));
+  assert.equal(links().filter((a) => a.attrs.href === "https://wysebee.example.com").length, 2);
+  // An agent with no label goes by its name; a state with no server is the build's.
+  state = { language: "fr", link: { phase: "paired", agent: { name: "research" } } };
+  await render();
+  assert.ok(page.welcome.allText.includes(fr.welcome.paired.replace("{{label}}", "research")));
+  assert.equal(links().filter((a) => a.attrs.href === SERVER).length, 2);
+
+  // Coming back into view draws it again (paired in the side panel meanwhile); hidden does not.
+  state = { language: "fr", link: { phase: "unpaired" } };
+  document.visibilityState = "hidden";
+  listeners.visibilitychange();
+  await settle();
+  assert.ok(page.welcome.allText.includes(fr.welcome.paired.replace("{{label}}", "research")));
+  document.visibilityState = "visible";
+  listeners.visibilitychange();
+  await settle();
+  assert.ok(!page.welcome.allText.includes(fr.welcome.paired.replace("{{label}}", "research")));
+
+  // "Open the side panel" opens it beside this tab; when the browser will not, the hint shows.
+  const button = () => find(page.welcome, (n) => n.tag === "button")[0];
+  const hint = () => find(page.welcome, (n) => n.allText === fr.welcome.steps.panel.fallback)[0];
+  assert.equal(button().allText, fr.welcome.steps.panel.open);
+  assert.equal(hint().attrs.hidden, "");
+  button().listeners.click();
+  await settle();
+  assert.deepEqual(opened, [{ windowId: 3 }]);
+  assert.equal(hint().hidden, undefined);
+  openPanel = async () => {
+    throw new Error("No user gesture");
+  };
+  button().listeners.click();
+  await settle();
+  assert.equal(hint().hidden, false);
+  await render();
+  chrome.sidePanel.open = () => {
+    throw new TypeError("No matching signature");
+  };
+  button().listeners.click();
+  assert.equal(hint().hidden, false);
 });

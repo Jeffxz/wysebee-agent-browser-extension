@@ -48,7 +48,7 @@ test("every message is a non-empty string", () => {
 
 test("every key the worker and the pages ask for exists", () => {
   const used = new Set();
-  for (const file of ["background.js", "ui/panel.js", "ui/approval.js", "ui/shared.js"]) {
+  for (const file of ["background.js", "ui/panel.js", "ui/approval.js", "ui/shared.js", "ui/welcome.js"]) {
     const source = fs.readFileSync(new URL(`./${file}`, import.meta.url), "utf8");
     for (const m of source.matchAll(/\b(?:t|tr)\(\s*"([\w.]+)"/g)) used.add(m[1]);
     // t(cond ? "a.b" : "c.d")

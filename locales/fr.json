@@ -271,5 +271,76 @@
     "cancel": "Annuler",
     "hint": "Wysebee n'utilisera plus ce navigateur. Pour l'utiliser de nouveau, associez-le comme nouvel agent."
   },
-  "waiting": "En attente de votre réponse"
+  "waiting": "En attente de votre réponse",
+  "welcome": {
+    "pageTitle": "Bienvenue dans Wysebee Agent",
+    "title": "Bienvenue dans Wysebee Agent",
+    "lead": "Votre navigateur, un agent à part entière. Associez-le à Wysebee Cloud, puis demandez à Claude, ChatGPT ou toute application d'IA compatible MCP de travailler dans vos onglets, uniquement là où et quand vous l'autorisez.",
+    "cta": "Se connecter ou s'inscrire à Wysebee Cloud",
+    "ctaHint": "Gratuit pour commencer. Un compte Wysebee est nécessaire pour associer ce navigateur. Wysebee Cloud : {{server}}",
+    "paired": "Ce navigateur est associé en tant que « {{label}} ». Tout est prêt : parlez-lui depuis Wysebee ou votre application d'IA.",
+    "features": {
+      "title": "Ce que vous pouvez faire avec Wysebee",
+      "test": {
+        "title": "Tester une application web en langage courant",
+        "text": "Demandez à l'agent de se connecter, de trouver un produit et de passer commande. Il parcourt le scénario dans un vrai navigateur, sans sélecteurs ni attentes à maintenir."
+      },
+      "chores": {
+        "title": "Déléguer les clics répétitifs",
+        "text": "Rechercher une information, remplir un formulaire ou relever un chiffre sur des sites sans API, dans les sessions où vous êtes déjà connecté."
+      },
+      "debug": {
+        "title": "Déboguer une page avec l'agent",
+        "text": "Avec les outils de développement web, l'agent lit la console et l'activité réseau, inspecte les éléments et mesure les performances, puis vous dit ce qu'il a trouvé."
+      },
+      "anywhere": {
+        "title": "Accéder à votre navigateur depuis n'importe où",
+        "text": "Wysebee Cloud relie vos applications d'IA à vos navigateurs, ordinateurs et téléphones, et exécute des tâches planifiées, sans rien à installer ni à mettre à jour."
+      },
+      "control": {
+        "title": "Vous gardez le contrôle",
+        "text": "Rien ne se passe sur un site que vous n'avez pas autorisé : l'extension demande d'abord. Bloquez des types de requêtes entiers, ou dissociez en un clic."
+      }
+    },
+    "steps": {
+      "title": "Associer ce navigateur à Wysebee Cloud",
+      "signIn": {
+        "title": "Se connecter à Wysebee Cloud",
+        "text": "Ouvrez Wysebee Cloud et connectez-vous, ou créez un compte gratuit."
+      },
+      "panel": {
+        "title": "Ouvrir le panneau latéral Wysebee Agent",
+        "text": "Cliquez sur l'abeille dans la barre d'outils du navigateur. Pour qu'elle y reste, épinglez Wysebee Agent depuis le menu Extensions (la pièce de puzzle).",
+        "open": "Ouvrir le panneau latéral",
+        "fallback": "Le panneau latéral n'a pas pu être ouvert d'ici. Cliquez plutôt sur l'abeille dans la barre d'outils."
+      },
+      "pair": {
+        "title": "Nommer l'agent et appuyer sur Associer",
+        "text": "Donnez-lui un nom que vous reconnaîtrez, comme « Navigateur de recherche ». Le panneau affiche un code du type XXXX-XXXX, valable dix minutes."
+      },
+      "code": {
+        "title": "Saisir le code dans Wysebee",
+        "text": "Dans Wysebee Cloud, ouvrez Appareils → Associer un navigateur et saisissez le code. Le panneau indique ensuite votre agent comme Connecté."
+      }
+    },
+    "docs": {
+      "title": "Documentation",
+      "extension": {
+        "title": "Guide de l'extension de navigateur",
+        "text": "Installation, association et ce que l'agent peut faire dans votre navigateur."
+      },
+      "mcp": {
+        "title": "Connecter Claude ou ChatGPT",
+        "text": "Ajoutez Wysebee à votre application d'IA comme serveur MCP, puis demandez-lui d'utiliser vos agents."
+      },
+      "cloud": {
+        "title": "Wysebee Cloud",
+        "text": "L'espace géré pour vos agents : offres et contenu."
+      },
+      "all": {
+        "title": "Toute la documentation",
+        "text": "Auto-hébergement, agents Mac, Windows et Android, et plus encore."
+      }
+    }
+  }
 }

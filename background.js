@@ -1822,7 +1822,16 @@ chrome.alarms.onAlarm.addListener(() => {
   expireVideos();
 });
 chrome.runtime.onStartup.addListener(() => ensureLoop());
-chrome.runtime.onInstalled.addListener(() => ensureLoop());
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  ensureLoop();
+  // A first install opens the welcome page: what Wysebee is for, how to pair, and a way
+  // to Wysebee Cloud to sign in. Updates and reloads open nothing.
+  if (reason === "install") {
+    chrome.tabs.create({ url: chrome.runtime.getURL("ui/welcome.html") }).catch((e) =>
+      console.warn("[wysebee] the welcome page could not be opened", e),
+    );
+  }
+});
 // Settings an earlier version kept and this one no longer has, cleared at every start:
 // its "server" (the Server tab's is cloud.js's SERVER_KEY now) and "Let Wysebee use this
 // browser" (removed).

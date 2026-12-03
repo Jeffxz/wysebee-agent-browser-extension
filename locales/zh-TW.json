@@ -271,5 +271,76 @@
     "cancel": "取消",
     "hint": "Wysebee 將不再使用此瀏覽器。若要再次使用，請將其配對為新的代理。"
   },
-  "waiting": "等待你的回應"
+  "waiting": "等待你的回應",
+  "welcome": {
+    "pageTitle": "歡迎使用 Wysebee Agent",
+    "title": "歡迎使用 Wysebee Agent",
+    "lead": "讓你的瀏覽器成為一個獨立的代理程式。將它與 Wysebee Cloud 配對，然後讓 Claude、ChatGPT 或任何支援 MCP 的 AI 應用程式在你的分頁中工作，僅限你允許的地方與時間。",
+    "cta": "登入或註冊 Wysebee Cloud",
+    "ctaHint": "免費開始。配對此瀏覽器需要 Wysebee 帳號。Wysebee Cloud：{{server}}",
+    "paired": "此瀏覽器已配對為「{{label}}」。一切就緒：在 Wysebee 或你的 AI 應用程式中與它對話吧。",
+    "features": {
+      "title": "使用 Wysebee 可以做什麼",
+      "test": {
+        "title": "用自然語言測試網頁應用程式",
+        "text": "請代理程式登入、尋找商品並結帳。它會在真實瀏覽器中走完流程，無需維護選擇器或等待邏輯。"
+      },
+      "chores": {
+        "title": "交出重複的點擊操作",
+        "text": "在沒有 API 的網站上查詢資料、填寫表單或收集數據，直接使用你已登入的工作階段。"
+      },
+      "debug": {
+        "title": "與代理程式一起除錯頁面",
+        "text": "透過網頁開發工具，代理程式可讀取主控台與網路活動、檢查元素、測量效能，並告訴你它的發現。"
+      },
+      "anywhere": {
+        "title": "隨時隨地存取你的瀏覽器",
+        "text": "Wysebee Cloud 將你的 AI 應用程式與瀏覽器、電腦和手機連接起來，並依排程執行工作，無需任何設定或維護。"
+      },
+      "control": {
+        "title": "一切由你掌控",
+        "text": "在你未允許的網站上不會發生任何操作：擴充功能會先詢問你。你可以封鎖整類請求，或一鍵解除配對。"
+      }
+    },
+    "steps": {
+      "title": "將此瀏覽器與 Wysebee Cloud 配對",
+      "signIn": {
+        "title": "登入 Wysebee Cloud",
+        "text": "開啟 Wysebee Cloud 並登入，或建立免費帳號。"
+      },
+      "panel": {
+        "title": "開啟 Wysebee Agent 側邊面板",
+        "text": "點擊瀏覽器工具列中的蜜蜂圖示。若要常駐，可從拼圖形狀的擴充功能選單中釘選 Wysebee Agent。",
+        "open": "開啟側邊面板",
+        "fallback": "無法從此處開啟側邊面板。請點擊工具列中的蜜蜂圖示。"
+      },
+      "pair": {
+        "title": "為代理程式命名並按下配對",
+        "text": "取一個你認得出的名稱，例如「研究用瀏覽器」。面板會顯示形如 XXXX-XXXX 的配對碼，十分鐘內有效。"
+      },
+      "code": {
+        "title": "在 Wysebee 中輸入配對碼",
+        "text": "在 Wysebee Cloud 中開啟「裝置 → 配對瀏覽器」，輸入配對碼。面板隨後會顯示你的代理程式「已連線」。"
+      }
+    },
+    "docs": {
+      "title": "說明文件",
+      "extension": {
+        "title": "瀏覽器擴充功能指南",
+        "text": "安裝、配對，以及代理程式能在瀏覽器中做什麼。"
+      },
+      "mcp": {
+        "title": "連接 Claude 或 ChatGPT",
+        "text": "將 Wysebee 作為 MCP 伺服器加入你的 AI 應用程式，然後請它使用你的代理程式。"
+      },
+      "cloud": {
+        "title": "Wysebee Cloud",
+        "text": "代理程式的託管平台：方案與內容。"
+      },
+      "all": {
+        "title": "所有說明文件",
+        "text": "自行架設，以及 Mac、Windows 和 Android 代理程式等。"
+      }
+    }
+  }
 }
