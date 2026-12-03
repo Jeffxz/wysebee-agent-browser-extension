@@ -271,5 +271,76 @@
     "cancel": "取消",
     "hint": "Wysebee 将不再使用此浏览器。要再次使用，请将其配对为新的智能体。"
   },
-  "waiting": "等待你的回应"
+  "waiting": "等待你的回应",
+  "welcome": {
+    "pageTitle": "欢迎使用 Wysebee Agent",
+    "title": "欢迎使用 Wysebee Agent",
+    "lead": "让你的浏览器成为一个独立的智能体。将它与 Wysebee Cloud 配对，然后让 Claude、ChatGPT 或任何支持 MCP 的 AI 应用在你的标签页中工作，仅在你允许的地方和时间。",
+    "cta": "登录或注册 Wysebee Cloud",
+    "ctaHint": "免费开始。配对此浏览器需要 Wysebee 账号。Wysebee Cloud：{{server}}",
+    "paired": "此浏览器已配对为“{{label}}”。一切就绪：在 Wysebee 或你的 AI 应用中与它对话吧。",
+    "features": {
+      "title": "使用 Wysebee 可以做什么",
+      "test": {
+        "title": "用自然语言测试网页应用",
+        "text": "让智能体登录、查找商品并下单。它在真实浏览器中走完整个流程，无需维护选择器或等待逻辑。"
+      },
+      "chores": {
+        "title": "交出重复的点击操作",
+        "text": "在没有 API 的网站上查询信息、填写表单或收集数据，直接使用你已登录的会话。"
+      },
+      "debug": {
+        "title": "与智能体一起调试页面",
+        "text": "借助网页开发工具，智能体可以读取控制台和网络活动、检查元素、测量性能，并告诉你它的发现。"
+      },
+      "anywhere": {
+        "title": "随时随地访问你的浏览器",
+        "text": "Wysebee Cloud 将你的 AI 应用与浏览器、电脑和手机连接起来，并按计划运行任务，无需任何部署或维护。"
+      },
+      "control": {
+        "title": "一切由你掌控",
+        "text": "在你未允许的网站上不会发生任何操作：扩展会先询问你。你可以屏蔽整类请求，或一键解除配对。"
+      }
+    },
+    "steps": {
+      "title": "将此浏览器与 Wysebee Cloud 配对",
+      "signIn": {
+        "title": "登录 Wysebee Cloud",
+        "text": "打开 Wysebee Cloud 并登录，或创建一个免费账号。"
+      },
+      "panel": {
+        "title": "打开 Wysebee Agent 侧边栏",
+        "text": "点击浏览器工具栏中的蜜蜂图标。如需常驻，可在拼图形状的扩展程序菜单中固定 Wysebee Agent。",
+        "open": "打开侧边栏",
+        "fallback": "无法从此处打开侧边栏。请点击工具栏中的蜜蜂图标。"
+      },
+      "pair": {
+        "title": "为智能体命名并点击配对",
+        "text": "取一个你能认出的名字，例如“调研浏览器”。侧边栏会显示形如 XXXX-XXXX 的配对码，十分钟内有效。"
+      },
+      "code": {
+        "title": "在 Wysebee 中输入配对码",
+        "text": "在 Wysebee Cloud 中打开“设备 → 配对浏览器”，输入配对码。侧边栏随后会显示你的智能体“已连接”。"
+      }
+    },
+    "docs": {
+      "title": "文档",
+      "extension": {
+        "title": "浏览器扩展指南",
+        "text": "安装、配对，以及智能体能在浏览器中做什么。"
+      },
+      "mcp": {
+        "title": "连接 Claude 或 ChatGPT",
+        "text": "将 Wysebee 作为 MCP 服务器添加到你的 AI 应用，然后让它使用你的智能体。"
+      },
+      "cloud": {
+        "title": "Wysebee Cloud",
+        "text": "智能体的托管平台：套餐与包含内容。"
+      },
+      "all": {
+        "title": "全部文档",
+        "text": "自托管、Mac、Windows 和 Android 智能体等。"
+      }
+    }
+  }
 }

@@ -271,5 +271,76 @@
     "cancel": "Cancel",
     "hint": "Stops Wysebee using this browser. To use it again, pair it as a new agent."
   },
-  "waiting": "Waiting for you"
+  "waiting": "Waiting for you",
+  "welcome": {
+    "pageTitle": "Welcome to Wysebee Agent",
+    "title": "Welcome to Wysebee Agent",
+    "lead": "Your browser, as an agent of its own. Pair it with Wysebee Cloud, then ask Claude, ChatGPT or any AI app that speaks MCP to work in your tabs, only where and when you allow it.",
+    "cta": "Sign in or sign up to Wysebee Cloud",
+    "ctaHint": "Free to start. You need a Wysebee account to pair this browser. Wysebee Cloud: {{server}}",
+    "paired": "This browser is paired as “{{label}}”. You are all set: talk to it from Wysebee or your AI app.",
+    "features": {
+      "title": "What you can do with Wysebee",
+      "test": {
+        "title": "Test a web app in plain language",
+        "text": "Ask the agent to sign in, find a product and check out. It walks the flow in a real browser, with no selectors or waits to maintain."
+      },
+      "chores": {
+        "title": "Hand off the repetitive click-through",
+        "text": "Look something up, fill a form or collect a figure on sites with no API, in the sessions you are already signed in to."
+      },
+      "debug": {
+        "title": "Debug a page with the agent",
+        "text": "With the web development tools, the agent reads the console and network activity, inspects elements and measures performance, then tells you what it found."
+      },
+      "anywhere": {
+        "title": "Reach your browser from anywhere",
+        "text": "Wysebee Cloud connects your AI apps to your browsers, computers and phones, and runs work on a schedule, with nothing to set up or keep up to date."
+      },
+      "control": {
+        "title": "You stay in control",
+        "text": "Nothing happens on a site you have not allowed: the extension asks first. Block whole kinds of request, or unpair in one click."
+      }
+    },
+    "steps": {
+      "title": "Pair this browser with Wysebee Cloud",
+      "signIn": {
+        "title": "Sign in to Wysebee Cloud",
+        "text": "Open Wysebee Cloud and sign in, or create a free account."
+      },
+      "panel": {
+        "title": "Open the Wysebee Agent side panel",
+        "text": "Click the bee in the browser's toolbar. To keep it there, pin Wysebee Agent from the puzzle-piece Extensions menu.",
+        "open": "Open the side panel",
+        "fallback": "The side panel could not be opened from here. Click the bee in the toolbar instead."
+      },
+      "pair": {
+        "title": "Name the agent and press Pair",
+        "text": "Give it a name you will recognise, such as “Research browser”. The panel shows a code like XXXX-XXXX, good for ten minutes."
+      },
+      "code": {
+        "title": "Type the code in Wysebee",
+        "text": "In Wysebee Cloud, open Devices → Pair a browser and type the code. The panel then shows your agent as Connected."
+      }
+    },
+    "docs": {
+      "title": "Documentation",
+      "extension": {
+        "title": "Browser extension guide",
+        "text": "Install, pair, and what the agent can do in your browser."
+      },
+      "mcp": {
+        "title": "Connect Claude or ChatGPT",
+        "text": "Add Wysebee to your AI app as an MCP server, then ask it to use your agents."
+      },
+      "cloud": {
+        "title": "Wysebee Cloud",
+        "text": "The managed home for your agents: plans and what is included."
+      },
+      "all": {
+        "title": "All documentation",
+        "text": "Self-hosting, the Mac, Windows and Android agents, and more."
+      }
+    }
+  }
 }

@@ -89,6 +89,15 @@ Builds prod and zips it as `wysebee-agent-<version>.zip` in the repository folde
 dashboard. The version is `manifest.json`'s; raise it before each upload, since the store
 refuses a version it has already seen. Only prod is packaged.
 
+## The welcome page
+
+A first install opens `ui/welcome.html` in a new tab (`chrome.runtime.onInstalled` with
+reason `install`; updates and reloads open nothing). It says what the extension and Wysebee
+Cloud are for, walks through pairing, links the documentation on www.wysebee.com, and has a
+button to Wysebee Cloud to sign in or sign up. The button goes to the server this browser
+pairs with (the Server tab's, else the build's), so self-hosted and local builds point at
+their own. Once paired, the page says so when it comes back into view.
+
 ## Pairing
 
 1. In the side panel, type a name for the agent (1 to 60 characters) and press **Pair**.
